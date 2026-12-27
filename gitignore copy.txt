@@ -1,0 +1,33 @@
+# Python/virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Generated applications/builds
+*.app/
+dist/
+build/
+TaskTracker-build.*/
+*.spec
+*.zip
+# Local user data, captures, exports and backups
+TaskTrackerData/
+TaskTracker-backup-*/
+data/
+tasks/
+deleted_tasks/
+screenshots/
+exports/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+.DS_Store
