@@ -18,6 +18,28 @@ is needed while running the app. The project ships with an empty configuration.
 No employer names, project identifiers, task records or real QA data are included.
 Users enter their own values and keep them in their own local database.
 
+## Application screenshots
+
+All screenshots contain fictional demonstration data.
+
+### Task Tracker
+![Task Tracker](screenshots/01-tracker.png)
+
+### Task History
+![Task History](screenshots/02-task-history.png)
+
+### Quality Assurance Import
+![QA Import](screenshots/03-qa-import.png)
+
+### Quality Assurance Analytics
+![QA Charts](screenshots/04-qa-charts.png)
+
+### Performance and Bonus Analytics
+![Analytics and Bonus](screenshots/05-analytics-bonus.png)
+
+### Task Configuration
+![Settings](screenshots/06-settings.png)
+
 ## Quick start
 
 Install Python 3.10 or newer with Tkinter available. Check the installation:
