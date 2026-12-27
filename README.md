@@ -1,5 +1,7 @@
 # Task Tracker
 
+[![Python Unit Tests](https://github.com/johnfaraca/task-tracker/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/johnfaraca/task-tracker/actions/workflows/tests.yml)
+
 A local desktop productivity and quality analytics tool built with Python, Tkinter,
 and SQLite. Track time, estimate pay, document issues, maintain records, and analyze
 quality scores over custom date ranges.
