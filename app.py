@@ -29,7 +29,7 @@ class App:
     def __init__(self, root, store):
         self.root=root; self.store=store; self.task=store.load_draft(); self.loading=False
         self.last_draft=None
-        root.title("Task Tracker 0.4"); root.geometry("1020x790"); root.minsize(760,650)
+        root.title("Task Tracker 0.4"); root.geometry("1020x790"); root.minsize(820,650)
         style=ttk.Style(root)
         style.configure("Title.TLabel",font=("TkDefaultFont",18,"bold"))
         style.configure("Timer.TLabel",font=("TkDefaultFont",36,"bold"))
@@ -59,7 +59,10 @@ class App:
         b=ttk.Button(parent,text=label,command=fn,**kw); b.pack(side="left",padx=(0,5)); return b
 
     def build_tracker(self):
-        f=self.tabs["Tracker"]; f.columnconfigure(0,weight=1); f.columnconfigure(1,weight=1); f.rowconfigure(2,weight=1)
+        f = self.tabs["Tracker"]
+        f.columnconfigure(0, weight=1, uniform="tracker", minsize=365)
+        f.columnconfigure(1, weight=1, uniform="tracker", minsize=365)
+        f.rowconfigure(2, weight=1)
         ttk.Label(f,text="Current task",style="Title.TLabel").grid(row=0,column=0,sticky="w",pady=(0,8))
         self.dirty=tk.StringVar(value="Draft saved locally")
         ttk.Label(f,textvariable=self.dirty).grid(row=0,column=1,sticky="e")
@@ -80,19 +83,35 @@ class App:
         self.timer=tk.StringVar(); self.timer_state=tk.StringVar(); self.metric=tk.StringVar()
         ttk.Label(timer,textvariable=self.timer,style="Timer.TLabel",anchor="center").pack(fill="x")
         ttk.Label(timer,textvariable=self.timer_state,anchor="center").pack(fill="x",pady=(0,6))
-        controls=ttk.Frame(timer); controls.pack(pady=2)
-        self.button(controls,"Start / Resume",self.start_timer); self.button(controls,"Pause",lambda:self.pause_timer(False)); self.button(controls,"Stop",lambda:self.pause_timer(True))
+        controls = ttk.Frame(timer)
+        controls.pack(fill="x", pady=2)
+
+        controls.columnconfigure(0, weight=2, uniform="buttons")
+        controls.columnconfigure(1, weight=1, uniform="buttons")
+        controls.columnconfigure(2, weight=1, uniform="buttons")
+
+        ttk.Button(controls, text="Start / Resume", command=self.start_timer, width=0).grid(
+            row=0, column=0, sticky="ew", padx=2
+        )
+
+        ttk.Button(controls, text="Pause", command=lambda:self.pause_timer(False), width=0).grid(
+            row=0, column=1, sticky="ew", padx=2
+        )
+
+        ttk.Button(controls, text="Stop", command=lambda:self.pause_timer(True), width=0).grid(
+            row=0, column=2, sticky="ew", padx=2
+        )
         ttk.Button(timer,text="Correct elapsed time",command=self.correct_time).pack(pady=3)
         ttk.Label(timer,textvariable=self.metric,justify="left",style="Metric.TLabel").pack(anchor="w",pady=(5,0))
         note=ttk.LabelFrame(f,text="Task notes",padding=8); note.grid(row=2,column=0,sticky="nsew",padx=(0,6),pady=8)
-        self.notes=tk.Text(note,wrap="word",height=9,undo=True); self.notes.pack(fill="both",expand=True)
+        self.notes=tk.Text(note,wrap="word",height=9,width=1,undo=True); self.notes.pack(fill="both",expand=True)
         flags=ttk.LabelFrame(f,text="Discrepancy / incident",padding=8); flags.grid(row=2,column=1,sticky="nsew",padx=(6,0),pady=8)
         self.flagged=tk.BooleanVar()
         ttk.Checkbutton(flags,text="Flag this task",variable=self.flagged,command=self.toggle_flag).pack(anchor="w")
         self.flag_panel=ttk.Frame(flags); self.flag_panel.columnconfigure(1,weight=1)
         self.field(self.flag_panel,0,"Reason",self.v["flag_reason"],["Technical issue","Time discrepancy","Payment discrepancy","QA disagreement","Instructions issue","Submission issue","Other"])
         self.field(self.flag_panel,1,"Status",self.v["flag_status"],["Open","Resolved"])
-        self.flag_notes=tk.Text(self.flag_panel,height=4,wrap="word",undo=True); self.flag_notes.grid(row=2,column=0,columnspan=2,sticky="nsew",pady=4)
+        self.flag_notes=tk.Text(self.flag_panel,height=4,width=1, wrap="word",undo=True); self.flag_notes.grid(row=2,column=0,columnspan=2,sticky="nsew",pady=4)
         self.attlist=tk.Listbox(self.flag_panel,height=3,exportselection=False); self.attlist.grid(row=3,column=0,columnspan=2,sticky="ew")
         actions=ttk.Frame(self.flag_panel); actions.grid(row=4,column=0,columnspan=2,sticky="w",pady=5)
         self.button(actions,"Add screenshots",self.add_attach); self.button(actions,"Open",self.open_attachment); self.button(actions,"Remove",self.remove_attach)
