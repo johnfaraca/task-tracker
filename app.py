@@ -98,7 +98,9 @@ class App:
         self.button(actions,"Add screenshots",self.add_attach); self.button(actions,"Open",self.open_attachment); self.button(actions,"Remove",self.remove_attach)
         self.flag_panel.rowconfigure(2,weight=1)
         bottom=ttk.Frame(f); bottom.grid(row=3,column=0,columnspan=2,sticky="ew")
-        self.button(bottom,"Save task",self.save); self.button(bottom,"New task / Reset",self.reset)
+        self.button(bottom, "Save task", self.save)
+        self.button(bottom, "Save & Next", self.save_next)
+        self.button(bottom, "New task / Reset", self.reset)
         ttk.Label(bottom,text="Saving keeps the task and timer on screen.").pack(side="right")
 
     def sync(self,strict=False):
@@ -216,6 +218,22 @@ class App:
             self.refresh_history(); self.report("Task saved to SQLite and JSON; current task retained.")
             return True
         except Exception as e:self.error(e); return False
+    def save_next(self):
+        if self.task["state"] == "Ready" and elapsed(self.task) == 0:
+            self.report("No task to save.")
+            return
+
+        if not self.save():
+            return
+
+        new = fresh()
+
+        for key in ["project", "category", "task_type", "cap", "rate"]:
+            new[key] = self.task[key]
+
+        self.load_task(new)
+        self.store.save_draft(self.task)
+        self.report("Task saved. Next task ready.")
     def reset(self):
         choice=messagebox.askyesnocancel("New task / Reset","Clear the current timer, fields and notes?\n\nYes = Save & reset\nNo = Reset without saving\nCancel = Keep working",parent=self.root)
         if choice is None:return
